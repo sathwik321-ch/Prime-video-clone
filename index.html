@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Prime Video Clone</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        .hero-section{
+            background-image:url("https://m.media-amazon.com/images/G/31/AmazonVideo/2019/MLP.jpg");
+            background-size:cover;
+            background-position:center;
+            height:100vh;
+            width:100%;
+        }
+
+        .navbar-custom{
+            background-color:#0f171e;
+        }
+
+        .content{
+            height:90vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:flex-start;
+            padding-left:80px;
+            max-width:600px;
+        }
+
+        .content h1{
+            color:white;
+            font-size:4rem;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .content p{
+            color:white;
+            font-size:1.6rem;
+            margin-bottom:30px;
+        }
+
+        .btn-prime{
+            background-color:white;
+            color:black;
+            padding:15px 35px;
+            font-size:1.2rem;
+            font-weight:600;
+            border:none;
+            border-radius:8px;
+        }
+
+        .btn-prime:hover{
+            background-color:#e6e6e6;
+        }
+        .rentals-section{
+    background-image:
+    linear-gradient(to right,
+    rgba(0,0,0,1) 45%,
+    rgba(0,0,0,0.7) 60%,
+    rgba(0,0,0,0.2) 75%,
+    rgba(0,0,0,0)),
+    url("https://m.media-amazon.com/images/G/31/AmazonVideo/2021/X-site/MLP/TVOD/TVOD_MLP_Right.jpg");
+
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100%;
+}
+
+.rentals-content{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 60px;
+    max-width: 700px;
+}
+
+.rentals-content h1{
+    color: white;
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.rentals-content p{
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 50px;
+}
+
+.rent-btn{
+    width: 170px;
+    height: 75px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    color: black;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.rent-btn:hover{
+    background-color: #e6e6e6;
+}
+.subscriptions-section{
+    background-color:#000814;
+    padding:80px 60px;
+}
+
+.subscription-title{
+    color:#fff;
+    font-size:4rem;
+    font-weight:700;
+    line-height:1.1;
+    max-width:550px;
+}
+
+.subscription-description{
+    color:#fff;
+    font-size:1.5rem;
+    line-height:1.5;
+    max-width:650px;
+    margin-top:30px;
+}
+
+.subscription-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.subscription-grid a{
+    display:block;
+    overflow:hidden;
+    border-radius:14px;
+    transition:transform 0.3s ease;
+}
+
+.subscription-grid a:hover{
+    transform:scale(1.05);
+}
+
+.subscription-grid img{
+    width:100%;
+    display:block;
+    border-radius:14px;
+}
+
+@media(max-width:991px){
+    .subscription-title{
+        font-size:3rem;
+    }
+
+    .subscription-description{
+        font-size:1.2rem;
+    }
+
+    .subscription-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:576px){
+    .subscriptions-section{
+        padding:50px 20px;
+    }
+
+    .subscription-title{
+        font-size:2.2rem;
+    }
+
+    .subscription-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+.prime-footer{
+    background:#1a1a1a;
+    padding:25px 20px;
+    text-align:center;
+}
+
+.footer-logo{
+    width:130px;
+    margin-bottom:15px;
+}
+
+.footer-links{
+    margin-bottom:15px;
+}
+
+.footer-links a{
+    color:#79b8ff;
+    text-decoration:none;
+    font-size:18px;
+    margin:0 18px;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#ffffff;
+}
+
+.footer-text{
+    color:#8197a4;
+    font-size:16px;
+    margin:0;
+}
+
+@media (max-width: 576px){
+    .footer-links a{
+        display:block;
+        margin:10px 0;
+    }
+
+    .footer-logo{
+        width:110px;
+    }
+}
+.navbar-custom{
+    background-color: #0f171e;
+    z-index: 1000;
+}
+
+    </style>
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top px-4">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">prime video</a>
+
+        <div class="ms-auto">
+            <a class="nav-link text-white d-inline me-3" href="#">Home</a>
+            <a class="nav-link text-white d-inline me-3" href="#">Movies</a>
+            <a class="nav-link text-white d-inline me-3" href="#">TV Shows</a>
+            <a class="nav-link text-white d-inline" href="#">Menu</a>
+        </div>
+    </div>
+</nav>
+
+    <div class="hero-section">
+        <div class="content">
+            <h1>Welcome to Prime Video</h1>
+
+            <p>
+                Join Prime to watch the latest movies,
+                TV shows and award-winning Amazon Originals
+            </p>
+
+            <button class="btn-prime">
+                Sign in to Join Prime
+            </button>
+        </div>
+    </div>
+
+<div class="rentals-section">
+    <div class="rentals-content">
+        <h1>Movie rentals on Prime Video</h1>
+
+        <p>
+            Early Access to new movies, before digital subscription
+        </p>
+
+        <button class="rent-btn">
+            Rent now
+        </button>
+    </div>
+</div>
+
+<section class="subscriptions-section">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+
+      <!-- Left Content -->
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <h1 class="subscription-title">
+          Your favorite subscriptions all in one place
+        </h1>
+
+        <p class="subscription-description">
+          Customers can subscribe to get access to a variety of premium and
+          specialty content, easily accessible within the Prime Video app
+        </p>
+      </div>
+
+      <!-- Right Grid -->
+      <div class="col-lg-6">
+        <div class="subscription-grid">
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_AppleTV._AC_SX400_QL80_FP_.jpg" alt="Apple TV">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_Moviesphere._AC_SX400_QL80_FP_.jpg" alt="Movie Sphere">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_Lionsgateplay._AC_SX400_QL80_FP_.jpg" alt="Lionsgate Play">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_Goldminesplay._AC_SX400_QL80_FP_.jpg" alt="Goldmines Play">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_Animetimes._AC_SX400_QL80_FP_.jpg" alt="Anime Times">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_Manoramamax._AC_SX400_QL80_FP_.jpg" alt="ManoramaMax">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_Chaupal._AC_SX400_QL80_FP_.jpg" alt="Chaupal">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_BBCPlayer._AC_SX400_QL80_FP_.jpg" alt="BBC Player">
+          </a>
+
+          <a href="#">
+            <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/Channels/MLP/2026/426x294_NBA._AC_SX400_QL80_FP_.jpg" alt="NBA League Pass">
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="prime-footer text-center">
+    <img
+        src="https://m.media-amazon.com/images/G/01/digital/video/web/logo-min-remaster.png"
+        alt="Prime Video Logo"
+        class="footer-logo"
+    >
+
+    <div class="footer-links">
+        <a href="#">Terms and Privacy Notice</a>
+        <a href="#">Send us feedback</a>
+        <a href="#">Help</a>
+    </div>
+
+    <p class="footer-text">
+        © 1996-2026, Amazon.com, Inc. or its affiliates
+    </p>
+</footer>
+</body>
+</html>
